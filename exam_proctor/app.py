@@ -24,7 +24,15 @@ from web.settings_routes import settings_bp
 
 def create_app(env: str = None):
     env = env or os.environ.get("FLASK_ENV", "development")
-    app = Flask(__name__)
+    
+
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+    app = Flask(
+        __name__,
+        template_folder=os.path.join(BASE_DIR, "templates"),
+        static_folder=os.path.join(BASE_DIR, "static")
+    )
     app.config.from_object(CONFIG_MAP.get(env, CONFIG_MAP["development"]))
 
     Config.ensure_directories()

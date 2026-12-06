@@ -66,7 +66,7 @@ class ReportGenerator:
         abs_path = os.path.join(Config.REPORT_DIR, filename)
         pdf.output(abs_path)
 
-        relative_path = os.path.join("reports", filename)
+        relative_path = f"reports/{filename}"
         self.db.execute(
             """INSERT INTO reports (exam_id, file_path, generated_by, summary)
                VALUES (?, ?, ?, ?)""",
